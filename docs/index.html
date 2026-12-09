@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Unboxed Electronics — ESP32-C3 LED Controller Web Flasher</title>
+  <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+  <style>
+    :root {
+      --bg: #FAF8F4;
+      --card: #FFFFFF;
+      --ink: #1C1917;
+      --muted: #57534E;
+      --green: #1F4D3A;
+      --gold: #D97706;
+      --border: #E2DDD3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 18px 64px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 18px rgba(28, 25, 23, 0.05);
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 8px;
+    }
+    h1 { margin: 0 0 10px; font-size: 28px; line-height: 1.2; }
+    h2 { margin: 0 0 10px; font-size: 18px; }
+    p { margin: 0 0 14px; color: var(--muted); }
+    .flash-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: #F4F1EA;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-top: 18px;
+    }
+    esp-web-install-button {
+      --esp-tools-button-color: #1F4D3A;
+      --esp-tools-button-text-color: #FAF8F4;
+      --esp-tools-button-border-radius: 10px;
+    }
+    code {
+      background: #F3EFE6;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 13px;
+    }
+    ul { margin: 8px 0 0; padding-left: 20px; color: var(--muted); }
+    li { margin-bottom: 6px; }
+    a { color: var(--green); font-weight: 600; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .links { display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="kicker">Unboxed Electronics · Web USB Flasher</div>
+      <h1>ESP32-C3 Dual Universal 5V LED Controller (v1.4)</h1>
+      <p>
+        Flash the hardware self-test firmware directly over USB-C in Chrome or Edge.
+        Once flashed, click <strong>Logs &amp; Console</strong> in the installer dialog to view the 8-point hardware report and trigger PWM/data output checks.
+      </p>
+
+      <div class="flash-box">
+        <div>
+          <strong>Diagnostic Firmware v1.4</strong><br />
+          <span style="font-size:13px;color:var(--muted);">Chip: ESP32-C3 · Baud: 115200 · Checks flash, pull resistors, VBUS, GXHTC3C (0x70), Wi-Fi &amp; PWM</span>
+        </div>
+        <esp-web-install-button manifest="./manifest.json"></esp-web-install-button>
+      </div>
+
+      <div class="links">
+        <a href="https://github.com/electricsix/unboxed-esp32-c3-led-controller">GitHub Repository &amp; Pinout</a>
+        <a href="https://github.com/electricsix/unboxed-esp32-c3-led-controller/blob/main/firmware/esphome/esp32_c3_dual_led_v1.4.yaml">ESPHome Starter YAML</a>
+        <a href="https://github.com/electricsix/unboxed-esp32-c3-led-controller/blob/main/firmware/wled/README.md">WLED Setup Guide</a>
+        <a href="https://unboxedcrafts.co.uk/electronics">unboxedcrafts.co.uk</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Serial Console Commands (115200 baud)</h2>
+      <ul>
+        <li><code>a</code> — Re-run full 8-check hardware diagnostic suite</li>
+        <li><code>s</code> — Smooth 12-bit gamma PWM fade (0% &rarr; 100% &rarr; 0%) + live VBUS sag &amp; temperature</li>
+        <li><code>1</code> / <code>2</code> — Toggle CH1 (<code>Q1</code>, <code>GPIO10</code>) or CH2 (<code>Q2</code>, <code>GPIO3</code>) static ON/OFF</li>
+        <li><code>d</code> — Toggle both 5 V addressable data shifters (<code>U4</code>/<code>U5</code>, <code>GPIO1</code>/<code>GPIO5</code>) HIGH/LOW</li>
+        <li><code>p</code> — Probe pulse mode (0.5 Hz toggle across Q1/Q2 &amp; D1/D2 for multimeter probing)</li>
+        <li><code>i</code> — Live 1 Hz <code>GXHTC3C</code> + <code>VBUS</code> + die temperature stream</li>
+      </ul>
+      <p style="margin-top:14px;font-size:13px;">
+        If a blank board does not appear in the browser serial picker, hold <strong>BOOT (<code>SW1</code>)</strong>, tap <strong>RST (<code>SW2</code>)</strong>, then release <strong>BOOT</strong> and try Connect again.
+      </p>
+    </div>
+  </div>
+</body>
+</html>

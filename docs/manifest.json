@@ -1,0 +1,16 @@
+{
+  "name": "Unboxed Electronics ESP32-C3 LED Controller — Diagnostic Firmware",
+  "version": "1.4.0",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-C3",
+      "parts": [
+        {
+          "path": "firmware/unboxed_led_ctrl_v1.4_diag_merged.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}
