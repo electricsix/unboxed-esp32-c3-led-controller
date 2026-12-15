@@ -1,0 +1,17 @@
+{
+  "name": "Unboxed Cloud Firmware — Google Home & Phone Control",
+  "version": "1.4.0",
+  "new_install_prompt_erase": true,
+  "improv": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-C3",
+      "parts": [
+        {
+          "path": "firmware/unboxed_led_ctrl_v1.4_cloud_merged.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}
