@@ -1,6 +1,6 @@
 {
   "name": "Unboxed Cloud Firmware — Google Home & Phone Control",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "new_install_prompt_erase": true,
   "improv": true,
   "builds": [
