@@ -254,15 +254,15 @@
         <span class="badge badge-green">Featured Firmware</span>
         <span class="badge badge-gold">Google Home &amp; Phone Control</span>
       </div>
-      <h2>Unboxed Cloud Firmware (v1.4)</h2>
+      <h2>Unboxed Cloud Firmware (v1.4.6)</h2>
       <p>
-        Flash ready-to-use Wi-Fi &amp; Google Home control with smooth 12-bit gamma dimming across both 5 V channels, browser Wi-Fi setup (Improv Serial), and local fallback web control.
+        Already have a pre-flashed controller? Plug into USB-C and join <code>Unboxed-LED-XXXX</code> on your phone to set up Wi-Fi — no re-flashing needed. Want a clean wipe or re-install on a blank board? Flash below with smooth 12-bit gamma dimming, setup hotspot + browser Wi-Fi (Improv Serial), and local web control.
       </p>
 
       <div class="flash-box flash-box-featured">
         <div>
-          <strong>Unboxed Cloud Firmware v1.4.1</strong><br />
-          <span class="meta">Chip: ESP32-C3 · Improv Wi-Fi Serial · Google Home + Phone Dashboard · Local Fallback UI</span>
+          <strong>Unboxed Cloud Firmware v1.4.6</strong><br />
+          <span class="meta">Chip: ESP32-C3 · Setup Wi-Fi + Improv Serial · Google Home + Phone Dashboard · Local Fallback UI</span>
         </div>
         <esp-web-install-button manifest="./manifest_cloud.json"></esp-web-install-button>
       </div>
@@ -271,29 +271,29 @@
         <li class="step">
           <div class="step-num">1</div>
           <div>
-            <strong>Plug in USB-C in Chrome or Edge</strong>
-            <span>Connect your v1.4 controller with a USB-C data cable using desktop Chrome or Edge.</span>
+            <strong>Plug in USB-C (pre-flashed or via Chrome/Edge)</strong>
+            <span>Pre-flashed boards fade ON straight away and open a <code>Unboxed-LED-XXXX</code> setup hotspot. For blank boards, plug into Chrome or Edge with a USB-C data cable and click Install.</span>
           </div>
         </li>
         <li class="step">
           <div class="step-num">2</div>
           <div>
-            <strong>Click Install &amp; enter Wi-Fi in Chrome</strong>
-            <span>Follow the installer prompt and enter your 2.4 GHz Wi-Fi details right inside the browser dialog.</span>
+            <strong>Enter your 2.4 GHz Wi-Fi</strong>
+            <span>Join <code>Unboxed-LED-XXXX</code> on your phone (or use the Chrome installer prompt), pick your home Wi-Fi, and save your <strong>6-character pairing code</strong> shown right on the setup screen.</span>
           </div>
         </li>
         <li class="step">
           <div class="step-num">3</div>
           <div>
             <strong>Claim your board online</strong>
-            <span>Copy the 6-character claim code shown after setup and enter it at <a href="https://iot.unboxedcrafts.co.uk">iot.unboxedcrafts.co.uk</a>.</span>
+            <span>Switch back to home Wi-Fi and enter the 6-character code at <a href="https://iot.unboxedcrafts.co.uk">iot.unboxedcrafts.co.uk</a> (fallback local page: <code>http://unboxed-led-xxxx.local</code>).</span>
           </div>
         </li>
         <li class="step">
           <div class="step-num">4</div>
           <div>
             <strong>Link Google Home</strong>
-            <span>In the Google Home app tap <strong>+ &rarr; Works with Google &rarr; Unboxed Crafts</strong> and sign in.</span>
+            <span>In the Google Home app tap <strong>+ &rarr; Works with Google Home &rarr; Unboxed Crafts</strong> and sign in with the same account.</span>
           </div>
         </li>
       </ol>
